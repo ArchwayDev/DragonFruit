@@ -173,7 +173,9 @@ A tip covers surface within `TIP_COVERAGE_RADIUS_MM` (3 mm) at its own height, w
 > [!WARNING]
 > **Physics-based sizing was tried and removed — do not reintroduce it.** An area-derived shaft curve **inverted the profiles**: a light 16 mm² cell sized *thicker* (1.28 mm) than a heavy 5 mm² cell (1.12 mm), because the curve rose with cell area. Sizing reads the **band the run's tier resolves to** — the seven numbers (shaft, tip contact/length/penetration, root diameter/disk/cone) of the Support Studio preset `autoSupport.sizingPreset` names — and never the cell's area. `SIZING_BANDS` (detail ≈ 0.8, structure ≈ 1.0, anchor ≈ 1.4 shafts) mirrors what the three factory presets carry and is the *fallback* table, not the source of truth. See the header comment in `parameterSizing.ts`.
 
-**The tier is a Support Studio preset id.** `autoSupport.sizingPreset` is an open id — `detail` / `structure` / `anchor` or any preset the user made, default `structure` — and `activeSizingBand()` resolves it through `getPresetById()`, falling back to the factory structure band when the id names no preset (a deleted one must not fail a run). `smallIslandTipDiameterMm()` and the load budget's cross-section resolve through the same function, so an edited manual preset moves all three together. **This is the accepted cost of the coupling** (see [`backlog.md`](backlog.md)): editing a manual preset changes what auto-support prints. The worker has no storage, so it cannot see a preset the user made: the main thread resolves every band a run can name (`resolvedSizingBandsForRun`) and hands them over in the run request (`AutoPlaceWorkerPayload.sizingBands`), which the worker reads verbatim. The migration rule is one function: `migrateLegacySizingPreset` (in `settings.ts`) maps a band-era block's `sizingBand` back to the factory preset whose band it matches (else `structure`) and drops the obsolete key; a payload without a band comes back as it is. `normalizeAutoSupportSettings` runs it on every block it reads, covering the settings store's own load path and every preset apply, and the auto-support preset store runs the same function as it adopts a payload (`snapshotPresetSettings`) and over an imported file.
+**The tier is a Support Studio preset id.** `autoSupport.sizingPreset` is an open id — `detail` / `structure` / `anchor` / `miniature` or any preset the user made, default `structure` — and `activeSizingBand()` resolves it through `getPresetById()`, falling back to the factory structure band when the id names no preset (a deleted one must not fail a run). `smallIslandTipDiameterMm()` and the load budget's cross-section resolve through the same function, so an edited manual preset moves all three together. **This is the accepted cost of the coupling** (see [`backlog.md`](backlog.md)): editing a manual preset changes what auto-support prints. The worker has no storage, so it cannot see a preset the user made: the main thread resolves every band a run can name (`resolvedSizingBandsForRun`) and hands them over in the run request (`AutoPlaceWorkerPayload.sizingBands`), which the worker reads verbatim. The migration rule is one function: `migrateLegacySizingPreset` (in `settings.ts`) maps a band-era block's `sizingBand` back to the factory preset whose band it matches (else `structure`) and drops the obsolete key; a payload without a band comes back as it is. `normalizeAutoSupportSettings` runs it on every block it reads, covering the settings store's own load path and every preset apply, and the auto-support preset store runs the same function as it adopts a payload (`snapshotPresetSettings`) and over an imported file.
+
+`fineDetailTipsEnabled` (default on) gates the detail-band tip on sub-0.15 mm² islands below: off, a speck takes the active band's tip like any other candidate, and the free-width cap still applies. The Miniature preset turns it off (see [Miniature preset](#miniature-preset)).
 
 Tip contact is the band scaled by underside angle — flat ceilings get the full contact, steeper slopes less — floored at 30% of the shaft so a thick shaft keeps a proportional tip. Candidates from sub-0.15mm² islands carry a per-point `tipDiameterMm` (detail band, 0.22mm) that bypasses band and floor, so fine detail gets a shrunk tip without dragging the shaft down. Tip length and penetration take the band flat.
 
@@ -290,6 +292,73 @@ All five branch sites carry it — the merge path, `fanLeafToHost`, `buildConsol
 This is the member-side counterpart of the forest resize, which runs the other way: the resize thickens a **host** to match its fattest member, the floor thickens a **member** to stay within `memberHostShaftRatio` of its host. Neither can feed the other — a member at 0.7 of its host is never the fattest thing on it, and the host diameter measured identical with the floor on and off.
 
 **Where the thickness actually comes from (finding, not tuned here).** The floor is relative, so it cannot make a forest chunky by itself — it only tracks a host that is already thick. The host's own diameter is the model-scale term: at ×1.6 the harness hosts sit at 1.62 mm against a 1.0 mm band, and with the model terms at ×1 they sit at 1.01 mm (measured: sizeScale 1 → 1.01, 1.25 → 1.27, 1.6 → 1.62, 2.0 → 2.03). A `base Ø1.00 · h1.25 → Ø1.93mm` note is therefore ~×1.55 of model factor, not height alone (the note prints only `h`; see the two findings in the forest-report section). `MAX_SHAFT_DIAMETER_MM` is not the binder anywhere near the reported sizes: at ×2.0 every harness host reads 2.03 mm and none at ×1.6 does — and that ×2.0 is the user's own `sizeScale`, which is allowed past the cap by design. Retuning those factors is a separate decision.
+
+## Miniature preset
+
+The `miniature` built-in (auto-support) and the `miniature` Support Studio tier it
+sizes with are calibrated against **professionally presupported 28 mm figures**,
+not tuned by eye. The method, so it can be rerun:
+
+- **Split** each presupported STL into connected pieces. The raft is the lowest;
+  the figure is every piece that is either bulky (3·volume / area ≥ 1.2 mm, a
+  rough thickness) or densely meshed (≥ 30 triangles/mm²). Supports are slender
+  and low-poly (thickness 0.2–0.7, ~6 triangles/mm²), so the split is clean.
+  `minZ above the raft` is **not** a split: support segments start above it too.
+- **Pro contacts** are the support vertices within 0.15 mm of the figure,
+  clustered at 0.6 mm. The pros' tips, measured along each support's own axis:
+  a ~0.45 mm neck behind a ~1 mm ball buried ~0.5 mm, so a ~1 mm scar.
+- **Ours** come from the real pipeline on the same figure in the same pose: the
+  voxel scan, the Rust `scan_overhangs` and `scan_mesh_minima` (run through a
+  scratch binary that wraps the two modules), `classifyIntersection`,
+  `mergeOverhangRegions`, the default filter, then `runAutoPlaceRequest`. The
+  figure is lifted to the default 7 mm. Note that `activeSizingBand()` reads
+  the band from the **app settings** (`setSettings`), not from the run's
+  `settingsOverride`: a harness that sets only the override sizes with Structure.
+- **Triangle order is part of the input.** An overhang region's `triangleIds`
+  must index the faces the mesh's raycasts report, and building a BVH reorders
+  a geometry's index (a non-indexed geometry gets one). Hand `scan_overhangs`
+  the soup *expanded from the BVH-sorted index*, as `prepareWorldGeom` does
+  (`toNonIndexed()` of the geometry the run raycasts). A harness that passed the
+  raw STL order saw a third to a half of the overhang candidates, varying with
+  whether a BVH happened to exist. The app's worker is safe: rebuilding a BVH on
+  an already-sorted index moved 0 of 200,000 triangles and every ray hit the
+  same face.
+- **Score**: how many pro contact spots have one of ours within 2 mm (and 1 mm),
+  how many tips we place, and their sizes.
+
+What it found, on six figures (Acolyte, Male Commoner, Twig Blight, Guard with
+spear, Bearded Devil, Blue Dragon wyrmling), against Medium:
+
+| Setting | Tips (6 figures) | Pro spots within 2 mm | within 1 mm |
+| --- | --- | --- | --- |
+| Medium | 2074 | 758 / 822 | 693 |
+| crowns off, 0.4 mm tier, fine-detail tips off (merge 0.5) | 1753 (−15 %) | 752 | 688 |
+| + merge radius 1.0 mm (**the preset**) | 1324 (−36 %) | 750 | 671 |
+| merge radius 1.5 mm | 1027 (−50 %) | 744 | 601 |
+
+Per figure, Medium → the preset: 225→153, 214→171, 232→143, 346→229,
+405→253, 652→375. The pros themselves place 66–222 contacts on the same six,
+so the preset is still the denser of the two.
+
+- **Minima crowns** were the largest single candidate source after the overhang
+  lattice (47–116 per figure) and the pros never ring a minimum.
+- **Tips**: Structure's 0.28 mm contact is about a quarter of the pros' width.
+  0.4 mm buried 0.3 mm was chosen as the middle — firmer, with scars about half
+  the pros'. With fine-detail tips off and the tier at 0.4, the tips run
+  0.36–0.43 mm (p10–p90); the free-width cap still trims the few that land on
+  features narrower than that.
+- **Merge radius** (`tipInfluenceRadiusMm`) is the strong lever on count, and
+  1.0 mm is where it stops being nearly free: at 1.5 mm the 1 mm match falls by
+  13 % (671 → 601), most of it on the dragon and the Twig Blight.
+- **Density** (`areaPerSupportMm2` 16) and **coverage target** (85 %) barely
+  moved the count on figures in a first, triangle-order-broken pass (−10 % and
+  −2 %) and were not carried forward: little of a figure is a large flat region.
+- Repeat runs of one figure agree within ~3 % (217–224 tips on the Male
+  Commoner), so differences that small are not evidence.
+
+Not covered by this: whether the parts *print*. The pros' spots are the
+reference for placement, not a print test, and the 0.4 mm tip is a choice
+between scars and failures that the first prints should confirm.
 
 ## Rules worth knowing before you change placement
 
@@ -482,7 +551,7 @@ Every control is a field of the same shape, the one the material editor's cards 
 | --- | --- | --- |
 | Detection | what needs support, and how tightly detections merge | `enabled`, `prioritizeIntersection`, `minIslandAreaMm2`, `tipInfluenceRadiusMm` |
 | Distribution | where a region's contacts land, and how far members fan from a trunk | `leafFanRadiusMm`, `leafFanMaxAngleDeg` |
-| Density & Sizing | how many, how thick, and which Support Studio preset sizes them | `sizingPreset` (the tier dropdown, a Support Studio preset id), `areaPerSupportMm2`, `sizeScale`, `gridAreaThresholdMm2`, `flatDensityBoost`, `slopeRelaxFactor`, `suctionAreaExponent` |
+| Density & Sizing | how many, how thick, and which Support Studio preset sizes them | `sizingPreset` (the tier dropdown, a Support Studio preset id), `areaPerSupportMm2`, `sizeScale`, `gridAreaThresholdMm2`, `flatDensityBoost`, `slopeRelaxFactor`, `suctionAreaExponent`, `fineDetailTipsEnabled` |
 | Stability | will the part stay put and stay straight | `overhangSelfSupportAngleDeg`, `stabilizationEnabled`, `minimaReinforcementEnabled` |
 | Post-processing | the passes after placement | `maxAttachmentsPerTrunk` (which also caps chunk consolidation), `coverageTargetPercent` |
 | Diagnostics | the debug switches, and the switch that shows the run's report on the panel | `debugSupportOriginColors`, `debugSkipAutoBracing` (the **diagnostics**: applied the moment they are flipped, never dirty — see below), `debugSimpleSupportRender` (a top-level `SupportSettings` key, not under `autoSupport`, toggled through `updateDebugSimpleSupportRender`), plus `Debug Mode`, which is **panel state, not a setting** (see below) |

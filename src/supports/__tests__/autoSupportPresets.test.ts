@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 
-import { ANCHOR_PRESET, DETAIL_PRESET, STRUCTURE_PRESET } from '../Settings/presets';
+import { ANCHOR_PRESET, DETAIL_PRESET, MINIATURE_PRESET, STRUCTURE_PRESET } from '../Settings/presets';
 import { createDefaultAutoSupportSettings, SIZING_BANDS } from '../autoSupport/settings';
 import { getAutoSupportSettings, updateAutoSupportDiagnostic, updateAutoSupportSettings } from '../Settings/state';
 import type * as AutoSupportPresetStore from '../Settings/autoSupportPresets';
@@ -75,10 +75,11 @@ test('built-in presets are the Auto Support panel light/medium/heavy tiers, sett
     // The panel's quick-select writes these same blocks through the settings
     // store, so the two must stay equal or the panel and the preset list would
     // describe different densities under the same names.
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy']);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
     assert.deepEqual(store.getAutoSupportPreset('light')!.settings, DETAIL_PRESET.settings.autoSupport);
     assert.deepEqual(store.getAutoSupportPreset('medium')!.settings, STRUCTURE_PRESET.settings.autoSupport);
     assert.deepEqual(store.getAutoSupportPreset('heavy')!.settings, ANCHOR_PRESET.settings.autoSupport);
+    assert.deepEqual(store.getAutoSupportPreset('miniature')!.settings, MINIATURE_PRESET.settings.autoSupport);
     assert.ok(store.getAutoSupportPresets().every((preset) => preset.isBuiltIn));
 
     // Loading the store must not rearrange anybody's settings: no preset is
@@ -169,7 +170,7 @@ test('create, rename, duplicate and delete persist, and built-ins are not rename
     assert.equal(created.isBuiltIn, false);
     assert.equal(store.getActiveAutoSupportPresetId(), created.id);
     assert.equal(store.isAutoSupportPresetDirty(), false);
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.name), ['Light', 'Medium', 'Heavy', 'Mine']);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.name), ['Light', 'Medium', 'Heavy', 'Miniature', 'Mine']);
 
     // A name already in use is made unique rather than duplicated.
     assert.equal(store.renameAutoSupportPreset(created.id, 'Medium')!.name, 'Medium (2)');
@@ -202,7 +203,7 @@ test('create, rename, duplicate and delete persist, and built-ins are not rename
     const reloaded = reloadStore();
     assert.deepEqual(
         reloaded.getAutoSupportPresets().map((preset) => preset.name),
-        ['Light', 'Medium', 'Heavy', 'Medium (2)', 'Medium (2) copy'],
+        ['Light', 'Medium', 'Heavy', 'Miniature', 'Medium (2)', 'Medium (2) copy'],
     );
     // The copy is the selection, and it survives the reload: the active id is its
     // own key, not a field of the collection.
@@ -215,14 +216,14 @@ test('create, rename, duplicate and delete persist, and built-ins are not rename
     // Deleting a built-in is refused: the light/medium/heavy row and the file
     // format are defined in terms of those ids.
     reloaded.deleteAutoSupportPreset('heavy');
-    assert.deepEqual(reloaded.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', created.id, copy.id]);
+    assert.deepEqual(reloaded.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature', created.id, copy.id]);
 
     reloaded.deleteAutoSupportPreset(created.id);
     reloaded.deleteAutoSupportPreset(copy.id);
-    assert.deepEqual(reloaded.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy']);
+    assert.deepEqual(reloaded.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
     assert.equal(reloaded.getActiveAutoSupportPresetId(), null);
     assert.equal(storage.get(ACTIVE_KEY), undefined);
-    assert.equal(JSON.parse(storage.get(PRESETS_KEY)!).allIds.length, 3);
+    assert.equal(JSON.parse(storage.get(PRESETS_KEY)!).allIds.length, 4);
 });
 
 test('the commit writes the settings and the preset together, so no star is left behind', () => {
@@ -363,7 +364,7 @@ test('export and import round-trip a preset document', () => {
     const reExported = JSON.parse(store.exportAutoSupportPresetToJson(imported.id));
     assert.equal(reExported.preset.name, imported.name);
     assert.deepEqual(reExported.preset.settings, doc.preset.settings);
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', imported.id]);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature', imported.id]);
 
     assert.throws(
         () => store.exportAutoSupportPresetToJson('missing'),
@@ -457,7 +458,7 @@ test('every import rejection has its own user-presentable message, and adds noth
     reject(JSON.stringify({ ...valid, preset: { name: 'Ok', settings: null } }), 'Invalid auto-support preset file: settings must be an object.');
     reject(JSON.stringify({ ...valid, preset: { name: 'Ok', settings: [1] } }), 'Invalid auto-support preset file: settings must be an object.');
 
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy']);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
     assert.equal(store.getActiveAutoSupportPresetId(), null);
 });
 
@@ -479,7 +480,7 @@ test('load repairs unknown, duplicate and reserved ids, and adopts a valid activ
     const { store } = loadStoreWith(seed);
     assert.deepEqual(
         store.getAutoSupportPresets().map((preset) => preset.id),
-        ['light', 'medium', 'heavy', 'asp-ok', 'asp-broken', 'asp-nameless'],
+        ['light', 'medium', 'heavy', 'miniature', 'asp-ok', 'asp-broken', 'asp-nameless'],
     );
     assert.equal(store.getAutoSupportPreset('light')!.settings.areaPerSupportMm2, 8);
     assert.equal(store.getAutoSupportPreset('light')!.name, 'Light');
@@ -500,11 +501,11 @@ test('with no storage at all the store still runs on its built-ins', () => {
     const store = loadStoreWithNoStorage();
     const live = getAutoSupportSettings();
 
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy']);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
     assert.equal(store.getActiveAutoSupportPresetId(), null);
 
     const created = store.createAutoSupportPreset('Ephemeral');
-    assert.equal(store.getAutoSupportPresets().length, 4);
+    assert.equal(store.getAutoSupportPresets().length, 5);
 
     store.setActiveAutoSupportPreset('heavy');
     assert.equal(store.getActiveAutoSupportPresetId(), 'heavy');
@@ -512,6 +513,6 @@ test('with no storage at all the store still runs on its built-ins', () => {
     assert.equal(store.isAutoSupportPresetDirty(), false);
 
     store.deleteAutoSupportPreset(created.id);
-    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy']);
+    assert.deepEqual(store.getAutoSupportPresets().map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
     assert.ok(live);
 });

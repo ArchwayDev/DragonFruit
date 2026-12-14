@@ -3,7 +3,7 @@ import type { CandidatePoint } from './types';
 import type { AutoSupportSettings } from './settings';
 import { SMALL_ISLAND_TIP_AREA_MM2, SUPPORT_RESTSTACK_DELTA_MM, influenceRadiusMm, ISLAND_SUB_HEAD_MM, ISLAND_TWO_POINT_MIN_MM, ISLAND_TWO_POINT_MAX_MM, ISLAND_TWO_POINT_MAX_WIDTH_MM } from './constants';
 import { footprintX, footprintY } from '../../volumeAnalysis/Islands/voxelFootprint';
-import { smallIslandTipDiameterMm } from './parameterSizing';
+import { speckTipDiameterMm } from './parameterSizing';
 import { TIP_COVERAGE_RADIUS_MM } from './coverage';
 import { applyContactTipCaps } from './contactTipCap';
 import type * as THREE from 'three';
@@ -97,10 +97,11 @@ export function candidateFromIsland(island: DetectedIsland): CandidatePoint {
         islandAreaMm2: area,
         zHeight: z,
         priority: 0, // computed later
-        // Fine detail keeps a shrunk (detail-band) tip; grid/overhang points
-        // and larger islands take the active band default (undefined) — until
-        // `generateCandidates` runs the free-width cap over the batch.
-        tipDiameterMm: area < SMALL_ISLAND_TIP_AREA_MM2 ? smallIslandTipDiameterMm() : undefined,
+        // Fine detail keeps a shrunk (detail-band) tip unless `fineDetailTipsEnabled`
+        // is off; grid/overhang points and larger islands take the active band
+        // default (undefined) — until `generateCandidates` runs the free-width
+        // cap over the batch.
+        tipDiameterMm: area < SMALL_ISLAND_TIP_AREA_MM2 ? speckTipDiameterMm() : undefined,
     };
 }
 /**
@@ -143,7 +144,7 @@ export function candidatesFromIsland(island: DetectedIsland): CandidatePoint[] {
         const span = alongX ? extX : extY;
         const fixed = alongX ? (minY + maxY) / 2 : (minX + maxX) / 2;
         const halfArea = base.islandAreaMm2 / 2;
-        const pairTip = halfArea < SMALL_ISLAND_TIP_AREA_MM2 ? smallIslandTipDiameterMm() : undefined;
+        const pairTip = halfArea < SMALL_ISLAND_TIP_AREA_MM2 ? speckTipDiameterMm() : undefined;
         return [0.25, 0.75].map((t, i) => {
             const along = lo + span * t;
             return {

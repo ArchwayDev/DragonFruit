@@ -21,6 +21,7 @@ import { FieldHelpTooltip } from '@/components/settings/profileFormAtoms';
 import {
   ANCHOR_PRESET,
   DETAIL_PRESET,
+  MINIATURE_PRESET,
   STRUCTURE_PRESET,
   getPresetList,
   subscribeToPresets,
@@ -33,7 +34,7 @@ import type { AutoSupportSettings } from '@/supports/autoSupport';
  * The factory presets, by id: Support Studio marks them by their reserved ids
  * (`detail` / `structure` / `anchor`), not by a flag on the record.
  */
-const FACTORY_TIER_IDS = new Set([DETAIL_PRESET.id, STRUCTURE_PRESET.id, ANCHOR_PRESET.id]);
+const FACTORY_TIER_IDS = new Set([DETAIL_PRESET.id, STRUCTURE_PRESET.id, ANCHOR_PRESET.id, MINIATURE_PRESET.id]);
 
 /**
  * The store builds a fresh array on every `getPresetList()` call, which

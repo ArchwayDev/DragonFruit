@@ -126,6 +126,12 @@ export function smallIslandTipDiameterMm(): number {
     return resolveSizingBand('detail').tipContactDiameterMm;
 }
 
+/** The tip a sub-`SMALL_ISLAND_TIP_AREA_MM2` speck is emitted with: the detail
+ *  tip, or none (the active band's) when `fineDetailTipsEnabled` is off. */
+export function speckTipDiameterMm(): number | undefined {
+    return getSettings().autoSupport?.fineDetailTipsEnabled === false ? undefined : smallIslandTipDiameterMm();
+}
+
 /** Area a merged cluster must exceed before the shaft tail engages (mm²).
  *  Grid cells sit FLAT at the band — the lattice reads exactly the band,
  *  whatever its density. */

@@ -66,10 +66,11 @@ written by a newer build round-trips through this one unchanged.
 
 ## Built-ins
 
-`light`, `medium` and `heavy`, whose settings are the Auto Support panel's tier
-values — the same blocks the Support Studio preset store gives to Detail, Structure and
-Anchor. Reusing those ids and values is what keeps existing users' settings where
-they are.
+`light`, `medium`, `heavy` and `miniature`, whose settings are the Auto Support panel's tier
+values — the same blocks the Support Studio preset store gives to Detail, Structure,
+Anchor and Miniature. Reusing those ids and values is what keeps existing users' settings where
+they are. `miniature` came later and is calibrated against professionally
+presupported figures; see [Auto-Supports](auto-supports.md#miniature-preset).
 
 Built-ins are defined in code and treated as the reserved tier:
 

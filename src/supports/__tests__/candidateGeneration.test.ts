@@ -13,6 +13,7 @@ import type { DetectedIsland } from '../../volumeAnalysis/Islands/types';
 import type { CandidatePoint } from '../autoSupport/types';
 import { influenceRadiusMm } from '../autoSupport/constants';
 import { footprintFromPoints } from '../../volumeAnalysis/Islands/voxelFootprint';
+import { getSettings, setSettings } from '../Settings/state';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -266,6 +267,27 @@ test('candidateFromIsland shrinks tips for small islands', () => {
     assert.equal(small.tipDiameterMm, 0.22, 'sub-0.15mm² island gets the detail tip');
     const big = candidateFromIsland(makeIsland({ id: 'b', areaMm2: 5 }));
     assert.equal(big.tipDiameterMm, undefined, 'larger island takes the band default');
+});
+
+test('candidateFromIsland keeps the band tip on small islands when fine detail tips are off', () => {
+    const before = getSettings();
+    setSettings({ ...before, autoSupport: { ...before.autoSupport, fineDetailTipsEnabled: false } });
+    try {
+        const small = candidateFromIsland(makeIsland({ id: 's', areaMm2: 0.05 }));
+        assert.equal(small.tipDiameterMm, undefined, 'speck takes the active band tip');
+        // A 4 mm sliver splits into a pair, each half (0.1 mm²) below the speck area.
+        const pts = [];
+        for (let x = 0; x <= 4; x += 0.25) pts.push({ x, y: 0, z: 30 });
+        const [a, b] = candidatesFromIsland({
+            ...makeIsland({ id: 'pair', areaMm2: 0.2 }),
+            contact: new THREE.Vector3(2, 0, 30),
+            contactVoxels: footprintFromPoints(pts),
+        });
+        assert.equal(a.tipDiameterMm, undefined, 'split pair keeps the band tip too');
+        assert.equal(b.tipDiameterMm, undefined);
+    } finally {
+        setSettings(before);
+    }
 });
 test('deduplicateCandidates suppresses close shelves via grown influence', () => {
     // Same XY, 3mm apart in Z with a 0.5mm base radius: the grown gate

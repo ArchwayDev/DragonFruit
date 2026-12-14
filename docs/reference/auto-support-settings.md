@@ -32,15 +32,19 @@ the next run, so it applies immediately.
 ## Presets
 
 A preset is a named set of auto-support settings — the whole run policy: density,
-self-support angle, merge radius, fan limits and the sizing tier. Three ship with
+self-support angle, merge radius, fan limits and the sizing tier. Four ship with
 the app:
 
 - **Light** — sparse supports, detail sizing.
 - **Medium** — balanced supports, structure sizing.
 - **Heavy** — dense supports, anchor sizing.
+- **Miniature** — tabletop figures: firmer 0.4 mm tips (miniature sizing), no
+  minima rings, fine-detail tips off and a 1 mm merge radius. About a third fewer
+  tips than Medium on a 28 mm figure, still covering nearly every spot a
+  professional presupport supports.
 
-They are also the three buttons on the Auto Supports card, so the quick-select
-and the preset selector are the same policy under the same names.
+They are also the options on the Auto Supports card, so the quick-select and the
+preset selector are the same policy under the same names.
 
 The selector at the top of the dialog shows the preset your settings are; its
 menu lists the presets — built-ins first, then your own, each with the sizing tier
@@ -79,7 +83,7 @@ Files are described in [Auto-Support Preset Format](auto-support-preset-format.m
 
 ### Not the Support Studio presets
 
-Support Studio's presets — the Detail / Structure / Anchor cards you pick when
+Support Studio's presets — the Detail / Structure / Anchor / Miniature cards you pick when
 placing supports by hand — are a **different system**. They describe the geometry
 of a *manually placed* support (tip, shaft, roots) and do not carry auto-support
 settings; these auto-support presets describe how an automatic run is policed and

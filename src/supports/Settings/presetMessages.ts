@@ -22,12 +22,14 @@ const BUILT_IN_NAMES: Record<string, MessageDescriptor> = {
   detail: msg({ message: 'Detail', comment: 'Support preset for delicate features. Shown on a narrow card next to "Structure" and "Anchor".' }),
   structure: msg({ message: 'Structure', comment: 'Support preset for general use. Shown on a narrow card next to "Detail" and "Anchor".' }),
   anchor: msg({ message: 'Anchor', comment: 'Support preset for large overhangs. Shown on a narrow card next to "Detail" and "Structure".' }),
+  miniature: msg({ message: 'Miniature', context: 'support preset', comment: 'Support preset for tabletop figures. Shown on a narrow card next to "Detail", "Structure" and "Anchor".' }),
 };
 
 const BUILT_IN_DESCRIPTIONS: Record<string, MessageDescriptor> = {
   detail: msg`Fine supports for delicate features`,
   structure: msg`Balanced supports for general use`,
   anchor: msg`Heavy supports for large overhangs`,
+  miniature: msg`Firm tips for tabletop figures`,
 };
 
 export function translatePresetName(preset: SupportPreset, translate: Translate): string {

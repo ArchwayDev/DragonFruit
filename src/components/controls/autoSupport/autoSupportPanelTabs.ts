@@ -127,6 +127,7 @@ export type BooleanAutoSupportSettingKey =
   | 'prioritizeIntersection'
   | 'stabilizationEnabled'
   | 'minimaReinforcementEnabled'
+  | 'fineDetailTipsEnabled'
   | 'debugSupportOriginColors'
   | 'debugSkipAutoBracing'
   | 'modelScaleEnabled';
@@ -195,6 +196,7 @@ const TOGGLES: readonly ToggleDef[] = [
   { key: 'prioritizeIntersection', section: 'detection', label: msg`Prioritize Dual`, hint: msg`Islands found by BOTH the slice and mesh scans are placed first (they are the most certain)` },
   { key: 'stabilizationEnabled', section: 'stability', label: msg`Stabilization Anchors`, hint: msg`Add contacts along the edge or corner a pose bears on, so a leaning part is held against toppling and peel (default on)` },
   { key: 'minimaReinforcementEnabled', section: 'stability', label: msg`Minima Reinforcement`, hint: msg`Ring each mesh minima with contacts on its own flank, so a section starts on a base instead of a needle (default on)` },
+  { key: 'fineDetailTipsEnabled', section: 'density', label: msg`Fine Detail Tips`, hint: msg`Give tiny islands the Detail tier's smaller tip for a lighter scar. Off keeps the preset's own tip there, which holds the first point of a section more firmly (default on)` },
   { key: 'debugSupportOriginColors', section: 'debug', label: msg`Origin Colors`, hint: msg`Debug: color supports by origin — stump (red), overhang (orange), island (blue), standalone (purple), reinforcement (teal)` },
   { key: 'debugSkipAutoBracing', section: 'debug', label: msg`No Brace`, hint: msg`Debug: skip automatic bracing for this run` },
 ];

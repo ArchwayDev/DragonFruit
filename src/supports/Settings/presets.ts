@@ -300,13 +300,46 @@ const ANCHOR_PRESET: SupportPreset = {
     },
 };
 
-// --- Store ---
+/**
+ * Tabletop miniatures: the Structure shaft with a firmer tip. Measured against
+ * professionally presupported 28 mm figures, whose tips are ~1 mm balls on a
+ * ~0.45 mm neck buried ~0.5 mm; Structure's 0.28 mm contact is a quarter of that
+ * width. 0.4 mm buried 0.3 mm is the agreed middle: stronger, with scars about
+ * half the pros' width. See docs/dev/auto-supports.md, "Miniature preset".
+ */
+const MINIATURE_PRESET: SupportPreset = {
+    id: 'miniature',
+    name: 'Miniature',
+    description: 'Firm tips for tabletop figures',
+    hotkey: '4',
+    icon: '🗿',
+    isBuiltIn: false,
+    pinnedSlot: 4,
+    settings: {
+        ...STRUCTURE_PRESET.settings,
+        tip: {
+            ...STRUCTURE_PRESET.settings.tip,
+            contactDiameterMm: 0.4,
+            penetrationMm: 0.3,
+        },
+        // The Miniature auto-support preset's block: no minima crowns, the band
+        // tip on specks, and a 1 mm merge radius (a third fewer tips than Medium
+        // with nearly all the pro contact spots still covered).
+        autoSupport: {
+            ...createDefaultAutoSupportSettings(),
+            sizingPreset: 'miniature',
+            minimaReinforcementEnabled: false,
+            fineDetailTipsEnabled: false,
+            tipInfluenceRadiusMm: 1.0,
+        },
+    },
+};
 
 // --- Store ---
 
 /** Built-in preset definitions — the canonical default detail/structure/
- *  anchor values (auto-support sizing derives its bands from these). */
-export { DETAIL_PRESET, STRUCTURE_PRESET, ANCHOR_PRESET };
+ *  anchor/miniature values (auto-support sizing derives its bands from these). */
+export { DETAIL_PRESET, STRUCTURE_PRESET, ANCHOR_PRESET, MINIATURE_PRESET };
 
 const PRESET_STORAGE_KEY = 'support-presets-v1';
 const ACTIVE_PRESET_STORAGE_KEY = 'support-active-preset-id-v1';
@@ -321,8 +354,9 @@ function loadPresetsFromStorage(): PresetCollection {
             detail: DETAIL_PRESET,
             structure: STRUCTURE_PRESET,
             anchor: ANCHOR_PRESET,
+            miniature: MINIATURE_PRESET,
         },
-        allIds: ['detail', 'structure', 'anchor'],
+        allIds: ['detail', 'structure', 'anchor', 'miniature'],
         activePresetId: 'structure',
     };
 

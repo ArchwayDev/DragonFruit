@@ -361,7 +361,7 @@ test('the preset strip carries the reference actions, and the footer the commit 
   assert.ok(!visibleText.includes('unsaved changes'), 'the removed dirty strip is still rendered');
 
   const builtIns = getAutoSupportPresets().filter((preset) => preset.isBuiltIn);
-  assert.deepEqual(builtIns.map((preset) => preset.id), ['light', 'medium', 'heavy']);
+  assert.deepEqual(builtIns.map((preset) => preset.id), ['light', 'medium', 'heavy', 'miniature']);
 });
 
 test('the modified marker rides on the dirty preset name, and only when it is dirty', () => {
@@ -470,8 +470,8 @@ test('the panel’s selector offers the profiles a user saved, not only the buil
   // The row the panel used to render was `filter(isBuiltIn)`, so a saved profile
   // was unreachable from the panel at all. The built-ins lead, the user's follow.
   assert.deepEqual(
-    options.slice(0, 3).map((option) => option.value),
-    ['light', 'medium', 'heavy'],
+    options.slice(0, 4).map((option) => option.value),
+    ['light', 'medium', 'heavy', 'miniature'],
     'the built-ins lead the list',
   );
   assert.ok(

@@ -61,7 +61,7 @@ build. Keys this build cannot name are simply not applied to the run.
   an import never silently overwrites a preset.
 - The imported preset is selected and applied: it is what the next Generate
   Supports run uses.
-- Built-in presets — `light`, `medium`, `heavy` — cannot be renamed, deleted or
+- Built-in presets — `light`, `medium`, `heavy`, `miniature` — cannot be renamed, deleted or
   imported over; an import of a file named after one gets its own new name.
 - A file that fails any check above adds nothing.
 - A file from the band-as-data build — one whose block carries a `sizingBand`
@@ -71,7 +71,7 @@ build. Keys this build cannot name are simply not applied to the run.
 
 ## Not the Support Studio presets
 
-Support Studio's own presets (the Detail / Structure / Anchor cards, with their
+Support Studio's own presets (the Detail / Structure / Anchor / Miniature cards, with their
 pinning, and their own export) describe the geometry of **manually placed**
 supports and are a separate system: separate storage, separate ids, separate
 files. An auto-support preset carries only the automatic run's settings, and a

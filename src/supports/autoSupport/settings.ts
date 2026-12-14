@@ -119,6 +119,11 @@ export interface AutoSupportSettings {
     /** Ring mesh minima (the first point of a section) with reinforcement
      *  contacts on their own flank (default on). */
     minimaReinforcementEnabled: boolean;
+    /** Give sub-`SMALL_ISLAND_TIP_AREA_MM2` islands the `detail` tier's tip
+     *  instead of the active band's (default on). Off keeps the band tip on
+     *  those specks — the first point of a section, which on a figure is where
+     *  the section's whole start hangs. The free-width cap still applies. */
+    fineDetailTipsEnabled: boolean;
     /** Fraction of the local free width a contact tip may occupy so the
      *  rendered disc fits the feature it lands on. **Calibration, not a
      *  preference**: 0.9 is measured — at 0.6 the cap shrank a 0.28 mm band tip
@@ -283,6 +288,7 @@ export function createDefaultAutoSupportSettings(): AutoSupportSettings {
         debugSkipAutoBracing: false,
         stabilizationEnabled: true,
         minimaReinforcementEnabled: true,
+        fineDetailTipsEnabled: true,
     };
 }
 
@@ -323,6 +329,7 @@ export function normalizeAutoSupportSettings(input?: Partial<AutoSupportSettings
             source.minimaReinforcementEnabled,
             defaults.minimaReinforcementEnabled,
         ),
+        fineDetailTipsEnabled: normalizeBoolean(source.fineDetailTipsEnabled, defaults.fineDetailTipsEnabled),
     };
 }
 

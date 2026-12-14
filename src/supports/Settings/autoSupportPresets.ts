@@ -113,6 +113,22 @@ const BUILT_IN_PRESETS: readonly AutoSupportPreset[] = [
             sizingPreset: 'anchor',
         },
     },
+    {
+        // Tabletop figures, calibrated against professionally presupported minis
+        // (docs/dev/auto-supports.md, "Miniature preset"): firmer 0.4 mm tips, no
+        // minima crowns, and a wider merge radius — a third fewer tips than Medium
+        // with nearly all the pro contact spots still covered.
+        id: 'miniature',
+        name: 'Miniature',
+        isBuiltIn: true,
+        settings: {
+            ...createDefaultAutoSupportSettings(),
+            sizingPreset: 'miniature',
+            minimaReinforcementEnabled: false,
+            fineDetailTipsEnabled: false,
+            tipInfluenceRadiusMm: 1.0,
+        },
+    },
 ];
 
 const BUILT_IN_IDS: readonly string[] = BUILT_IN_PRESETS.map((preset) => preset.id);
