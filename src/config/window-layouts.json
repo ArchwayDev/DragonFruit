@@ -26,6 +26,10 @@
         "prepare-orientation": {
           "to": "prepare-transform-controls",
           "side": "below"
+        },
+        "prepare-miniature-base": {
+          "to": "prepare-orientation",
+          "side": "below"
         }
       }
     },
@@ -48,6 +52,10 @@
         },
         "prepare-orientation": {
           "to": "prepare-transform-controls",
+          "side": "below"
+        },
+        "prepare-miniature-base": {
+          "to": "prepare-orientation",
           "side": "below"
         }
       }

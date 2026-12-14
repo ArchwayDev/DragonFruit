@@ -34,6 +34,8 @@ import {
   subscribeToThemeMeshHighlightColors,
 } from '@/components/settings/themeCustomizations';
 import { useMirrorManager } from '@/features/mirror/useMirrorManager';
+import { useMiniatureBase } from '@/features/miniature-base/useMiniatureBase';
+import { MINIATURE_BASE_SIZES, type MiniatureBaseSizeId } from '@/features/miniature-base/miniatureBase';
 import { useArrangeManager } from '@/features/scene/arrange/useArrangeManager';
 import { useHolePunchManager } from '@/features/hole-punching/useHolePunchManager';
 import { type MeshShaderType } from '@/features/shaders/mesh';
@@ -10406,6 +10408,13 @@ export default function Home() {
     finalizeMirrorSessionRef.current = mirror.flushPendingBake;
   }, [mirror.flushPendingBake]);
 
+  const miniatureBase = useMiniatureBase({ scene, transformMgr, suppressTransformPersistenceCycles });
+  const { addBase: addMiniatureBase, rescale: handleRescaleMiniature } = miniatureBase;
+  const handleAddMiniatureBase = React.useCallback((modelId: string, sizeId: MiniatureBaseSizeId) => {
+    const size = MINIATURE_BASE_SIZES.find((candidate) => candidate.id === sizeId);
+    if (size) addMiniatureBase(modelId, size);
+  }, [addMiniatureBase]);
+
   return (
     <EditorLayout>
       <TopBar
@@ -10537,6 +10546,8 @@ export default function Home() {
                   onOrientationReport: showOrientationToast,
                 }
                 : null,
+              handleAddMiniatureBase: handleAddMiniatureBase,
+              handleRescaleMiniature: handleRescaleMiniature,
             })}
           </>
         ) : scene.mode === 'analysis' ? (

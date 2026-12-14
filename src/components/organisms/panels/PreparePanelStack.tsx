@@ -7,6 +7,7 @@ import { ArrangePanel } from '@/components/controls/ArrangePanel';
 import { DuplicatePanel } from '@/components/controls/DuplicatePanel';
 import { MeshSmoothingSettingsPanel } from '@/features/mesh-smoothing/MeshSmoothingSettingsPanel';
 import { OrganicCutPanel, type OrganicCutSession } from '@/features/organicCut';
+import { MiniatureBasePanel } from '@/features/miniature-base/MiniatureBasePanel';
 import type { useSceneCollectionManager } from '@/features/scene/useSceneCollectionManager';
 import type { useTransformManager } from '@/features/transform/useTransformManager';
 import type { useArrangeManager } from '@/features/scene/arrange/useArrangeManager';
@@ -46,6 +47,10 @@ export type PreparePanelStackProps = {
    * experiment is disabled, so nothing is mounted.
    */
   orientationPanel: Omit<React.ComponentProps<typeof AutoRotationPanel>, 'blockersActive' | 'onToggleBlockers'> | null;
+
+  /** Miniature Base panel: shown under the Transform controls for a single selected model. */
+  handleAddMiniatureBase: React.ComponentProps<typeof MiniatureBasePanel>['onAddBase'];
+  handleRescaleMiniature: React.ComponentProps<typeof MiniatureBasePanel>['onRescale'];
 
   ensurePendingTransformHistoryForActiveModel: (operation: 'move' | 'rotate' | 'scale') => void;
   requestDestructiveTransformSupportDeletion: (operationLabel: string) => boolean;
@@ -99,6 +104,8 @@ export function PreparePanelStack({
   modelsPanelVisible,
   modelsPanelCollapsible,
   orientationPanel,
+  handleAddMiniatureBase,
+  handleRescaleMiniature,
   ensurePendingTransformHistoryForActiveModel,
   requestDestructiveTransformSupportDeletion,
   handleRotationComplete,
@@ -267,6 +274,10 @@ export function PreparePanelStack({
 
       {scene.geom && transformMgr.transformMode === 'transform' && orientationPanel && (
         <AutoRotationPanel key="prepare-orientation" {...orientationPanel} />
+      )}
+
+      {scene.activeModel && !isMultiSelection && transformMgr.transformMode === 'transform' && (
+        <MiniatureBasePanel key="prepare-miniature-base" model={scene.activeModel} onAddBase={handleAddMiniatureBase} onRescale={handleRescaleMiniature} />
       )}
 
       {scene.geom && transformMgr.transformMode === 'smoothing' && (
