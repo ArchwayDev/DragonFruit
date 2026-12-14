@@ -14,6 +14,7 @@ import {
   composeOrientationDelta,
   type OrientationObjective,
 } from '@/supports/autoSupport/orientationAdvisor';
+import { suggestMiniatureOrientation } from '@/supports/autoSupport/miniatureOrientation';
 import type { OrientationToastReport } from '@/features/notifications/useEditorToasts';
 import {
   getSupportBlockedCount,
@@ -69,6 +70,11 @@ const ORIENT = msg`Orient Model`;
 const OPT_SUPPORTS = msg`Fewest Supports`;
 const OPT_HEIGHT = msg`Shortest Print Time`;
 const OPT_SCARRING = msg`Least Scarring`;
+const OPT_MINIATURE = msg({ message: 'Miniature', context: 'Orientation goal for a standing tabletop figure' });
+const OBJECTIVE_HINT = msg`Miniature: for a figure standing upright. Finds the best tilt for this model, keeping its base toward the plate.`;
+
+/** The panel's goals: the general advisor's objectives, plus the miniature search. */
+type PanelObjective = OrientationObjective | 'miniature';
 const NO_MODEL = msg`Load a model to get an orientation suggestion.`;
 const NO_GEOMETRY = msg`Active model has no readable geometry.`;
 const BLOCKERS = msg`Blockers`;
@@ -112,7 +118,7 @@ export function AutoRotationPanel({ activeModelId, activeModelName, currentRotat
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const brushSizeMm = getSupportBlockerBrushSizeMm();
-  const [objective, setObjective] = React.useState<OrientationObjective>('supports');
+  const [objective, setObjective] = React.useState<PanelObjective>('miniature');
   // Support-blocker mask version for the active model (drives Clear).
   React.useSyncExternalStore(subscribeSupportBlockers, getSupportBlockersVersion, getSupportBlockersVersion);
   const blockedCount = activeModelId ? getSupportBlockedCount(activeModelId) : 0;
@@ -155,6 +161,24 @@ export function AutoRotationPanel({ activeModelId, activeModelName, currentRotat
           }
           const index = (mesh.geometry.index?.array as ArrayLike<number> | undefined) ?? null;
           const blocked = getSupportBlockedTriangles(activeModelId);
+          if (objective === 'miniature') {
+            // The figure's current pose is "upright": the search keeps its base toward the plate.
+            const mini = suggestMiniatureOrientation({ positions: baked, index }, blocked);
+            if (!mini) {
+              setError(_(NO_GEOMETRY));
+              return;
+            }
+            if (!(mini.suggestedCost < mini.baselineCost - 1e-6 * Math.max(1, mini.baselineCost))) {
+              onOrientationReport?.({ status: 'already-optimal', modelName: activeModelName ?? activeModelId });
+              return;
+            }
+            const applyMini = () => {
+              onApplyRotation(activeModelId, composeOrientationDelta(currentRotation, mini.rotXDeg, mini.rotYDeg));
+              onOrientationReport?.({ status: 'applied', modelName: activeModelName ?? activeModelId });
+            };
+            if (!onBeforeOrientApply || onBeforeOrientApply(applyMini)) applyMini();
+            return;
+          }
           const result = suggestOrientationForGeometry(
             { attributes: { position: { array: baked } }, index },
             { objective, ...(blocked.size > 0 ? { blockedTriangleIndices: blocked } : {}) },
@@ -276,9 +300,11 @@ export function AutoRotationPanel({ activeModelId, activeModelName, currentRotat
               <Select
                 style={{ textAlign: 'center', background: 'var(--surface-1)' }}
                 value={objective}
-                onChange={(e) => setObjective(e.target.value as OrientationObjective)}
+                onChange={(e) => setObjective(e.target.value as PanelObjective)}
                 disabled={busy || !activeModelId}
+                title={_(OBJECTIVE_HINT)}
               >
+                <option value="miniature">{_(OPT_MINIATURE)}</option>
                 <option value="supports">{_(OPT_SUPPORTS)}</option>
                 <option value="height">{_(OPT_HEIGHT)}</option>
                 <option value="scarring">{_(OPT_SCARRING)}</option>

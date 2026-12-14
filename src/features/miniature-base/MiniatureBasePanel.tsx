@@ -14,6 +14,7 @@ import type { ModelTransform } from '@/hooks/useModelTransform';
 import { getSupportsForModel } from '@/supports/PlacementLogic/SupportModelLinker';
 import { getSnapshot, subscribe } from '@/supports/state';
 import * as THREE from 'three';
+import { quaternionFromGlobalEuler } from '@/utils/rotation';
 import {
   analyzeModelBottom,
   MINIATURE_BASE_SIZES,
@@ -32,6 +33,14 @@ const CHECKING = msg`Checking the model…`;
 const NO_BASE = msg`No base found. Suggested size is selected.`;
 const HAS_SUPPORTS = msg`Remove this model's supports first: add the base, then support it.`;
 const HAS_MODIFIERS = msg`Apply or clear holes and hollowing before adding a base.`;
+const TILTED_STATUS = msg`The model is tilted, so its base can't be checked.`;
+const IS_TILTED = msg`Reset Rotation first: add the base while the figure stands upright, then orient it.`;
+
+/** Whether the model's up axis leans more than 1° (a turn about the vertical alone is fine). */
+function isTilted(rotation: THREE.Euler): boolean {
+  const up = new THREE.Vector3(0, 0, 1).applyQuaternion(quaternionFromGlobalEuler(rotation));
+  return up.z < Math.cos(Math.PI / 180);
+}
 const SIZE_NAMES: Record<MiniatureBaseSizeId, MessageDescriptor> = {
   medium: msg({ message: 'Medium', context: 'D&D creature size' }),
   large: msg({ message: 'Large', context: 'D&D creature size' }),
@@ -135,17 +144,22 @@ export function MiniatureBasePanel({ model, onAddBase, onRescale }: MiniatureBas
   const unapplied = getUnappliedModifiers(model.meshModifiers);
   const hasModifiers = unapplied.holePunches || unapplied.hollowing;
 
+  // A tilted model (e.g. after Auto Orientation) has no flat bottom to read, and a base
+  // added now would sit flat under the tilt: the base goes on the upright figure.
+  const tilted = isTilted(transform.rotation);
+
   let status: string;
-  if (!analysis) status = i18n._(CHECKING);
+  if (tilted) status = i18n._(TILTED_STATUS);
+  else if (!analysis) status = i18n._(CHECKING);
   else if (analysis.existingBase) {
     status = existingBaseText(i18n, fmt.quantity(Math.max(analysis.existingBase.widthMm, analysis.existingBase.depthMm), 0, 'mm'));
   } else status = i18n._(NO_BASE);
 
-  const blocked = hasSupports ? i18n._(HAS_SUPPORTS) : (hasModifiers ? i18n._(HAS_MODIFIERS) : null);
+  const blocked = hasSupports ? i18n._(HAS_SUPPORTS) : (hasModifiers ? i18n._(HAS_MODIFIERS) : (tilted ? i18n._(IS_TILTED) : null));
   const canAdd = Boolean(analysis) && !blocked;
 
-  // The height check is for a bare model: an existing base would count towards the height.
-  const heightCheck = analysis && species && !analysis.existingBase
+  // The height check is for a bare, upright model: a base or a tilt would change the height.
+  const heightCheck = analysis && species && !analysis.existingBase && !tilted
     ? { height: analysis.maxZ - analysis.minZ, ...checkSpeciesHeight(analysis.maxZ - analysis.minZ, species) }
     : null;
   const heightLine = heightCheck

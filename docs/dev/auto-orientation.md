@@ -137,6 +137,34 @@ fallback otherwise), so the guarantee holds after orientation as well.
 Strokes are single history entries (`support:blocker-stroke`) via the
 typed support-history façade.
 
+### Miniature goal (standing figures)
+
+`suggestMiniatureOrientation` (`src/supports/autoSupport/miniatureOrientation.ts`)
+is the panel's default goal, **Miniature**. It treats the model's current pose
+as upright and returns the tilt (`rotXDeg`/`rotYDeg`, applied through
+`composeOrientationDelta`) that minimizes support need, with two differences
+from the sweep above:
+
+- **Soft overhang.** A face costs `area · ((s − s0)/(1 − s0))^4.5`, with `s`
+  its alignment with the plate direction and `s0 = cos 45°`: nothing at 45°
+  from horizontal, rising steeply toward flat. The hard 45° cut-off made a
+  base disc free the moment it tipped past 45°, so every figure landed just
+  past it, and nothing stopped head-down poses.
+- **Base toward the plate.** Directions more than 80° from the current
+  "down" are never considered, so the figure builds up from its base.
+
+Painted blockers weigh ×11, as in the general advisor. Scoring runs on a
+vertex-clustered copy (`simplifyForScoring`, cell `max(0.35 mm, size/150)`),
+then a Fibonacci sweep of 400 directions and a shrinking-step refinement:
+about 2 s for a 1.4 M-triangle figure, against 20–70 s for the general sweep.
+
+Calibration: 50 professionally presupported 25 mm minis, figure separated
+from its supports by connected components, stood upright on its base, and
+the search's plate direction compared with the pro's. The weights were
+tuned on half and checked on the other half (median 15° vs 17°). On all 50:
+median 16° from the pro pose, 47 within 30°, none over 60°; the general
+sweep scored 29°, 26 and 14.
+
 ### Feedback into the support engine: peel exposure
 
 The winning orientation's coverage render is the model's per-layer area

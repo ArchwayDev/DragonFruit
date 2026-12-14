@@ -234,7 +234,7 @@ msgstr "{materialId} (ID remoto)"
 msgid "{materialName} ({sourceName})"
 msgstr "{materialName} ({sourceName})"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:80
+#: src/features/miniature-base/MiniatureBasePanel.tsx:89
 msgctxt "Range of heights"
 msgid "{min}–{max}"
 msgstr ""
@@ -272,7 +272,7 @@ msgstr "{modelName} (Cópia {copyNumber})"
 msgid "{name} — open sponsor profile"
 msgstr "{name} — abrir perfil de patrocinador"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:88
+#: src/features/miniature-base/MiniatureBasePanel.tsx:97
 msgid "{name} · {diameter}"
 msgstr ""
 
@@ -328,7 +328,7 @@ msgstr "{seconds} s"
 msgid "{size} · {polygons}"
 msgstr "{size} · {polygons}"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:64
+#: src/features/miniature-base/MiniatureBasePanel.tsx:73
 msgid "{species} ({size})"
 msgstr ""
 
@@ -619,7 +619,7 @@ msgstr "Sobre"
 
 #. Badge next to the currently-selected printer in the fleet list (adjective describing the device, e.g. "the active one").
 #: src/components/controls/IslandListCard.tsx:129
-#: src/components/layout/TopBar.tsx:937
+#: src/components/layout/TopBar.tsx:936
 #: src/features/slicing/components/SlicingPanel.tsx:2627
 msgid "Active"
 msgstr "Ativo"
@@ -635,7 +635,7 @@ msgstr "ATIVO"
 msgid "Active Model"
 msgstr "Modelo ativo"
 
-#: src/components/controls/AutoRotationPanel.tsx:73
+#: src/components/controls/AutoRotationPanel.tsx:79
 msgid "Active model has no readable geometry."
 msgstr "O modelo ativo não possui geometria legível."
 
@@ -673,7 +673,7 @@ msgstr ""
 msgid "Add another loop and start drawing it. On Cut, every loop is cut together — use it to free a part attached in several places (e.g. a tail joined at two posts)."
 msgstr "Adicione outro loop e comece a desenhá-lo. Ao Cortar, todos os loops são cortados juntos — use isso para liberar uma parte fixada em vários locais (ex.: uma cauda presa a duas hastes)."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:29
+#: src/features/miniature-base/MiniatureBasePanel.tsx:30
 msgid "Add Base"
 msgstr ""
 
@@ -854,7 +854,7 @@ msgstr "Saída alfa"
 msgid "Alpha value display mode"
 msgstr "Modo de exibição do valor alfa"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:84
+#: src/features/miniature-base/MiniatureBasePanel.tsx:93
 msgid "Already on a {size} base."
 msgstr ""
 
@@ -874,7 +874,7 @@ msgstr "Análise"
 msgid "Analyzing Model Islands & Minima"
 msgstr "Analisando ilhas e mínimos do modelo"
 
-#: src/components/controls/AutoRotationPanel.tsx:242
+#: src/components/controls/AutoRotationPanel.tsx:266
 msgid "Analyzing…"
 msgstr "Analisando…"
 
@@ -915,7 +915,7 @@ msgstr "Aplicar"
 msgid "Apply for Session"
 msgstr "Aplicar à sessão"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:34
+#: src/features/miniature-base/MiniatureBasePanel.tsx:35
 msgid "Apply or clear holes and hollowing before adding a base."
 msgstr ""
 
@@ -1004,7 +1004,7 @@ msgstr "Distância de organização"
 msgid "Arrange Mode"
 msgstr "Modo de organização"
 
-#: src/components/layout/TopBar.tsx:593
+#: src/components/layout/TopBar.tsx:592
 msgid "Arrange model and transforms"
 msgstr "Organizar modelo e transformações"
 
@@ -1107,7 +1107,7 @@ msgstr "Detectar automaticamente"
 msgid "Auto Orientation"
 msgstr "Orientação automática"
 
-#: src/components/controls/AutoRotationPanel.tsx:67
+#: src/components/controls/AutoRotationPanel.tsx:68
 msgid "Auto Orientation (Beta)"
 msgstr "Orientação automática (Beta)"
 
@@ -1444,11 +1444,11 @@ msgstr "Base binária"
 msgid "Binary STL (recommended)"
 msgstr "STL binário (recomendado)"
 
-#: src/components/controls/AutoRotationPanel.tsx:79
+#: src/components/controls/AutoRotationPanel.tsx:85
 msgid "Blocker Painting Mode"
 msgstr "Modo de pintura de bloqueadores"
 
-#: src/components/controls/AutoRotationPanel.tsx:74
+#: src/components/controls/AutoRotationPanel.tsx:80
 msgid "Blockers"
 msgstr "Bloqueadores"
 
@@ -1507,7 +1507,7 @@ msgstr "Importe uma malha ou cena para começar a preparar, analisar, adicionar 
 msgid "Brush"
 msgstr "Pincel"
 
-#: src/components/controls/AutoRotationPanel.tsx:81
+#: src/components/controls/AutoRotationPanel.tsx:87
 #: src/components/controls/IslandOverlayControls.tsx:94
 msgid "Brush Size"
 msgstr "Tamanho do pincel"
@@ -1521,7 +1521,7 @@ msgstr "Traço do pincel"
 msgid "Buffer (mm)"
 msgstr "Margem (mm)"
 
-#: src/components/layout/TopBar.tsx:601
+#: src/components/layout/TopBar.tsx:600
 msgid "Build and tune supports"
 msgstr "Criar e ajustar suportes"
 
@@ -1750,11 +1750,11 @@ msgctxt "Undo history entry"
 msgid "Change tenon settings"
 msgstr "Alterar configurações de espiga"
 
-#: src/components/layout/TopBar.tsx:1156
+#: src/components/layout/TopBar.tsx:1155
 msgid "Changing print settings invalidates the current sliced file."
 msgstr "Alterar as configurações de impressão invalida o arquivo fatiado atual."
 
-#: src/components/layout/TopBar.tsx:1154
+#: src/components/layout/TopBar.tsx:1153
 msgid "Changing printer profile requires re-slice"
 msgstr "Alterar o perfil da impressora requer um novo fatiamento"
 
@@ -1775,11 +1775,11 @@ msgstr "Verificar atualizações"
 msgid "Checking for Updates…"
 msgstr "Verificando atualizações…"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:31
+#: src/features/miniature-base/MiniatureBasePanel.tsx:32
 msgid "Checking the model…"
 msgstr ""
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:44
+#: src/features/miniature-base/MiniatureBasePanel.tsx:53
 msgid "Checks the model's height against the D&D 2024 species range at 28 mm scale (5 mm per foot). Raised weapons and hats count towards the height."
 msgstr ""
 
@@ -1876,7 +1876,7 @@ msgstr "{cleanedNonManifoldEdges, plural, one {Foi limpa # aresta não-manifold}
 msgid "Cleaning up"
 msgstr "Limpando"
 
-#: src/components/controls/AutoRotationPanel.tsx:75
+#: src/components/controls/AutoRotationPanel.tsx:81
 #: src/components/layout/EmptySceneState.tsx:627
 #: src/features/hollowing/HollowingPanel.tsx:301
 #: src/volumeAnalysis/IslandVolumes/components/IslandVolumesHierarchyCard.tsx:876
@@ -1981,7 +1981,7 @@ msgid "Client ID"
 msgstr "Client ID"
 
 #: src/components/controls/AutoSupportPanel.tsx:505
-#: src/components/layout/TopBar.tsx:1142
+#: src/components/layout/TopBar.tsx:1141
 #: src/components/modals/IslandHierarchyModal.tsx:93
 #: src/components/modals/SliceCompletedModal.tsx:93
 #: src/components/organisms/modals/PrintingModals.tsx:1092
@@ -2061,7 +2061,7 @@ msgstr "Fechar confirmação de prontidão para impressão"
 msgid "Close printer monitor"
 msgstr "Fechar monitor da impressora"
 
-#: src/components/layout/TopBar.tsx:665
+#: src/components/layout/TopBar.tsx:664
 msgid "Close program"
 msgstr "Fechar programa"
 
@@ -2114,7 +2114,7 @@ msgstr "Fechar o relatório"
 msgid "Close unsaved changes modal"
 msgstr "Fechar aviso de alterações não salvas"
 
-#: src/components/layout/TopBar.tsx:1160
+#: src/components/layout/TopBar.tsx:1159
 msgid "Close warning"
 msgstr "Fechar aviso"
 
@@ -2122,7 +2122,7 @@ msgstr "Fechar aviso"
 msgid "Close warning modal"
 msgstr "Fechar janela de aviso"
 
-#: src/components/layout/TopBar.tsx:1143
+#: src/components/layout/TopBar.tsx:1142
 msgid "Close window"
 msgstr "Fechar janela"
 
@@ -2403,7 +2403,7 @@ msgstr "O ponto de contato está mais baixo que a raiz do toco — a haste se es
 
 #. Confirms proceeding with the profile change despite the re-slice warning above (paired with "Keep current profiles", which cancels).
 #: src/components/layout/FirstRunOnboarding.tsx:287
-#: src/components/layout/TopBar.tsx:1181
+#: src/components/layout/TopBar.tsx:1180
 #: src/components/organisms/modals/SceneFileModals.tsx:507
 msgid "Continue"
 msgstr "Continuar"
@@ -3100,7 +3100,7 @@ msgstr "Não adicionar espiga de registro — as partes são separadas sem forma
 msgid "Don't show again"
 msgstr ""
 
-#: src/components/controls/AutoRotationPanel.tsx:76
+#: src/components/controls/AutoRotationPanel.tsx:82
 #: src/features/hollowing/HollowingPanel.tsx:316
 msgid "Done"
 msgstr "Concluído"
@@ -3140,13 +3140,13 @@ msgstr "Arrastar ponto de corte"
 msgid "Drag to rotate"
 msgstr "Arraste para girar"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:46
+#: src/features/miniature-base/MiniatureBasePanel.tsx:55
 msgctxt "D&D species"
 msgid "Dragonborn"
 msgstr ""
 
 #. "DragonFruit" is the product name and should stay untranslated/unchanged.
-#: src/components/layout/TopBar.tsx:844
+#: src/components/layout/TopBar.tsx:843
 msgid "DragonFruit app menu"
 msgstr "Menu do aplicativo DragonFruit"
 
@@ -3175,7 +3175,7 @@ msgid "DragonFruit may run slowly"
 msgstr ""
 
 #. "DragonFruit" is the product name and should stay untranslated/unchanged; only "menu" needs translating.
-#: src/components/layout/TopBar.tsx:730
+#: src/components/layout/TopBar.tsx:729
 msgid "DragonFruit menu"
 msgstr "Menu do DragonFruit"
 
@@ -3224,7 +3224,7 @@ msgctxt "Mesh analysis row"
 msgid "Duplicate tris"
 msgstr "Triângulos duplicados"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:47
+#: src/features/miniature-base/MiniatureBasePanel.tsx:56
 msgctxt "D&D species"
 msgid "Dwarf"
 msgstr ""
@@ -3322,7 +3322,7 @@ msgstr "Decorrido {slicingElapsedLabel}"
 
 #. Time a blocking task has been running, e.g. "Elapsed: 1 min 12 s".
 #: src/app/page.tsx:529
-#: src/components/controls/AutoRotationPanel.tsx:63
+#: src/components/controls/AutoRotationPanel.tsx:64
 #: src/components/organisms/modals/SceneFileModals.tsx:78
 msgid "Elapsed: {elapsed}"
 msgstr "Decorrido: {elapsed}"
@@ -3332,7 +3332,7 @@ msgstr "Decorrido: {elapsed}"
 msgid "Elementary, my dear user — load a model."
 msgstr "Elementar, meu caro usuário — carregue um modelo."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:48
+#: src/features/miniature-base/MiniatureBasePanel.tsx:57
 msgctxt "D&D species"
 msgid "Elf"
 msgstr ""
@@ -3513,7 +3513,7 @@ msgid "Expert"
 msgstr "Especialista"
 
 #: src/components/controls/autoSupport/AutoSupportPresets.tsx:409
-#: src/components/layout/TopBar.tsx:606
+#: src/components/layout/TopBar.tsx:605
 #: src/features/export/components/ExportPanel.tsx:532
 #: src/features/export/components/ExportPanel.tsx:554
 #: src/features/slicing/components/LutCurveEditor.tsx:1325
@@ -3702,7 +3702,7 @@ msgstr "Alcance do leque"
 msgid "Far faces, darker so the shape reads solid."
 msgstr "Faces distantes, mais escuras para que a forma pareça sólida."
 
-#: src/components/controls/AutoRotationPanel.tsx:69
+#: src/components/controls/AutoRotationPanel.tsx:70
 msgid "Fewest Supports"
 msgstr "Menos suportes"
 
@@ -3724,7 +3724,7 @@ msgstr "Os arquivos serão sobrescritos"
 msgid "Filters"
 msgstr "Filtros"
 
-#: src/components/layout/TopBar.tsx:609
+#: src/components/layout/TopBar.tsx:608
 msgid "Finalize and export output"
 msgstr "Finalizar e exportar resultado"
 
@@ -3794,7 +3794,7 @@ msgid "Fleet Management"
 msgstr "Gerenciamento de frota"
 
 #. "Fleet" means the set of physical network printers discovered under the current printer profile, not a literal fleet of vehicles.
-#: src/components/layout/TopBar.tsx:875
+#: src/components/layout/TopBar.tsx:874
 msgid "Fleet quick switch"
 msgstr "Alternância rápida da frota"
 
@@ -3804,7 +3804,7 @@ msgid "Fleet Status Overview"
 msgstr "Visão geral do status da frota"
 
 #. Section heading above the list of network printers belonging to the current profile. "Units" = individual printers.
-#: src/components/layout/TopBar.tsx:878
+#: src/components/layout/TopBar.tsx:877
 msgid "Fleet units"
 msgstr "Unidades da frota"
 
@@ -3883,7 +3883,7 @@ msgstr "Espaçamento entre vãos"
 msgid "Gap Width"
 msgstr "Largura do vão"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:39
+#: src/features/miniature-base/MiniatureBasePanel.tsx:48
 msgctxt "D&D creature size"
 msgid "Gargantuan"
 msgstr ""
@@ -3943,7 +3943,7 @@ msgstr "Pop-up de OAuth do GitHub aberto."
 msgid "Give this build plate a name"
 msgstr "Dê um nome a esta mesa de impressão"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:49
+#: src/features/miniature-base/MiniatureBasePanel.tsx:58
 msgctxt "D&D species"
 msgid "Gnome"
 msgstr ""
@@ -3956,7 +3956,7 @@ msgstr "Voltar para a caixa de diálogo de configurações"
 msgid "Go to Settings → 3D Mouse to configure or block it."
 msgstr "Vá para Configurações → Mouse 3D para configurá-lo ou bloqueá-lo."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:50
+#: src/features/miniature-base/MiniatureBasePanel.tsx:59
 msgctxt "D&D species"
 msgid "Goliath"
 msgstr ""
@@ -4028,7 +4028,7 @@ msgstr "Expandindo a faixa de superfície"
 msgid "Half-sphere tenon — locates the parts but allows rotation."
 msgstr "Espiga semiesférica — posiciona as peças, mas permite rotação."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:51
+#: src/features/miniature-base/MiniatureBasePanel.tsx:60
 msgctxt "D&D species"
 msgid "Halfling"
 msgstr ""
@@ -4060,11 +4060,11 @@ msgstr "Suportes pesados para grandes saliências"
 msgid "Height"
 msgstr "Altura"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:72
+#: src/features/miniature-base/MiniatureBasePanel.tsx:81
 msgid "Height {height}: expected {range}."
 msgstr ""
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:68
+#: src/features/miniature-base/MiniatureBasePanel.tsx:77
 msgid "Height {height}: fits ({range})."
 msgstr ""
 
@@ -4284,7 +4284,7 @@ msgstr "Como a estrutura de suportes é desenhada"
 msgid "How to use Split"
 msgstr "Como usar o Dividir"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:38
+#: src/features/miniature-base/MiniatureBasePanel.tsx:47
 msgctxt "D&D creature size"
 msgid "Huge"
 msgstr ""
@@ -4293,7 +4293,7 @@ msgstr ""
 msgid "Hull-based SAT packing for tighter fit"
 msgstr "Empacotamento SAT baseado em envoltória para um encaixe mais justo"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:52
+#: src/features/miniature-base/MiniatureBasePanel.tsx:61
 msgctxt "D&D species"
 msgid "Human"
 msgstr ""
@@ -4373,7 +4373,7 @@ msgstr "Importação concluída • Mesa #{plateId}. Clique em Imprimir Agora qu
 msgid "Import complete. Click Print Now when ready."
 msgstr "Importação concluída. Clique em Imprimir Agora quando estiver pronto."
 
-#: src/components/layout/TopBar.tsx:652
+#: src/components/layout/TopBar.tsx:651
 msgid "Import mesh…"
 msgstr "Importar malha…"
 
@@ -4381,7 +4381,7 @@ msgstr "Importar malha…"
 msgid "Import Scene"
 msgstr "Importar Cena"
 
-#: src/components/layout/TopBar.tsx:659
+#: src/components/layout/TopBar.tsx:658
 msgid "Import scene…"
 msgstr "Importar cena…"
 
@@ -4537,7 +4537,7 @@ msgstr "Configuração Inicial"
 msgid "Inner"
 msgstr "Interno"
 
-#: src/components/layout/TopBar.tsx:617
+#: src/components/layout/TopBar.tsx:616
 msgid "Inspect sliced layers before printing"
 msgstr "Inspecionar camadas fatiadas antes de imprimir"
 
@@ -4663,7 +4663,7 @@ msgstr "Unindo arestas soltas"
 msgid "Joining the new surface"
 msgstr "Unindo a nova superfície"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:30
+#: src/features/miniature-base/MiniatureBasePanel.tsx:31
 msgid "Joins a bevelled base under the model's feet, as one piece. Undo reverts it."
 msgstr ""
 
@@ -4692,7 +4692,7 @@ msgid "Keep {currentPrinterName}"
 msgstr "Manter {currentPrinterName}"
 
 #. Cancels the pending profile change and closes this warning dialog, leaving the previous profile selection untouched. Paired with the "Continue" button below.
-#: src/components/layout/TopBar.tsx:1170
+#: src/components/layout/TopBar.tsx:1169
 msgid "Keep current profiles"
 msgstr "Manter perfis atuais"
 
@@ -4751,7 +4751,7 @@ msgstr "Nó"
 msgid "Language"
 msgstr "Idioma"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:37
+#: src/features/miniature-base/MiniatureBasePanel.tsx:46
 msgctxt "D&D creature size"
 msgid "Large"
 msgstr ""
@@ -4898,7 +4898,7 @@ msgstr "Ramificação de Folhas: Clique na haste de um suporte para fixar o nó 
 msgid "Least diameter a branch or leaf takes as a fraction of the trunk it grows from. The default, 0.7, keeps a hosted member a step below its host instead of a needle beside it."
 msgstr "Menor diâmetro que um galho ou folha assume como fração do tronco do qual se origina. O padrão, 0,7, mantém o elemento dependente um nível abaixo do seu tronco hospedeiro, em vez de uma agulha ao lado dele."
 
-#: src/components/controls/AutoRotationPanel.tsx:71
+#: src/components/controls/AutoRotationPanel.tsx:72
 msgid "Least Scarring"
 msgstr "Mínimo de Marcas"
 
@@ -4988,11 +4988,11 @@ msgstr "Ao vivo"
 msgid "Load a model and scan for islands."
 msgstr "Carregue um modelo e faça a varredura de ilhas."
 
-#: src/components/layout/TopBar.tsx:1009
+#: src/components/layout/TopBar.tsx:1008
 msgid "Load a model in Prepare to unlock this stage"
 msgstr "Carregue um modelo em Preparar para desbloquear esta etapa"
 
-#: src/components/controls/AutoRotationPanel.tsx:72
+#: src/components/controls/AutoRotationPanel.tsx:78
 msgid "Load a model to get an orientation suggestion."
 msgstr "Carregue um modelo para obter uma sugestão de orientação."
 
@@ -5333,11 +5333,11 @@ msgstr "Distância horizontal máxima que uma folha em leque pode se estender a 
 msgid "Max Overhang"
 msgstr "Saliência Máxima"
 
-#: src/components/layout/TopBar.tsx:1120
+#: src/components/layout/TopBar.tsx:1119
 msgid "Maximize"
 msgstr "Maximizar"
 
-#: src/components/layout/TopBar.tsx:1121
+#: src/components/layout/TopBar.tsx:1120
 msgid "Maximize window"
 msgstr "Maximizar janela"
 
@@ -5355,7 +5355,7 @@ msgctxt "auto-support preset"
 msgid "Medium"
 msgstr "Médio"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:36
+#: src/features/miniature-base/MiniatureBasePanel.tsx:45
 msgctxt "D&D creature size"
 msgid "Medium"
 msgstr ""
@@ -5470,8 +5470,17 @@ msgstr "Sobreposição Mínima (px)"
 msgid "Min Overlap: 4"
 msgstr "Sobreposição Mínima: 4"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:28
+#: src/components/controls/AutoRotationPanel.tsx:73
+msgctxt "Orientation goal for a standing tabletop figure"
+msgid "Miniature"
+msgstr ""
+
+#: src/features/miniature-base/MiniatureBasePanel.tsx:29
 msgid "Miniature Base"
+msgstr ""
+
+#: src/components/controls/AutoRotationPanel.tsx:74
+msgid "Miniature: for a figure standing upright. Finds the best tilt for this model, keeping its base toward the plate."
 msgstr ""
 
 #: src/components/controls/AutoSupportPanel.tsx:428
@@ -5484,11 +5493,11 @@ msgstr "Mínimos"
 msgid "Minima Reinforcement"
 msgstr "Reforço de Mínimos"
 
-#: src/components/layout/TopBar.tsx:1102
+#: src/components/layout/TopBar.tsx:1101
 msgid "Minimize"
 msgstr "Minimizar"
 
-#: src/components/layout/TopBar.tsx:1103
+#: src/components/layout/TopBar.tsx:1102
 msgid "Minimize window"
 msgstr "Minimizar janela"
 
@@ -5762,7 +5771,7 @@ msgstr "Nova predefinição"
 msgid "New preset…"
 msgstr "Nova predefinição…"
 
-#: src/components/layout/TopBar.tsx:627
+#: src/components/layout/TopBar.tsx:626
 msgid "New scene"
 msgstr "Nova cena"
 
@@ -5812,7 +5821,7 @@ msgstr "Nenhum salvamento automático foi bem-sucedido nesta sessão. Salve o pr
 msgid "No autosave manifest found"
 msgstr "Nenhum manifesto de salvamento automático encontrado"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:32
+#: src/features/miniature-base/MiniatureBasePanel.tsx:33
 msgid "No base found. Suggested size is selected."
 msgstr ""
 
@@ -5863,7 +5872,7 @@ msgstr "Nenhum instantâneo de histórico encontrado nesta pasta."
 msgid "No history snapshots yet. New syncs will appear here."
 msgstr "Nenhum instantâneo de histórico ainda. Novas sincronizações aparecerão aqui."
 
-#: src/components/layout/TopBar.tsx:932
+#: src/components/layout/TopBar.tsx:931
 #: src/components/organisms/modals/PrintingModals.tsx:1320
 #: src/components/organisms/modals/PrintingModals.tsx:1512
 msgid "No IP"
@@ -6117,7 +6126,7 @@ msgid "OFF makes imported root diameter match trunk diameter."
 msgstr "DESATIVADO faz o diâmetro da raiz importada coincidir com o diâmetro do tronco."
 
 #: src/components/layout/TopBar.tsx:515
-#: src/components/layout/TopBar.tsx:932
+#: src/components/layout/TopBar.tsx:931
 #: src/components/organisms/modals/PrintingModals.tsx:765
 #: src/components/organisms/modals/PrintingModals.tsx:775
 #: src/components/organisms/modals/PrintingModals.tsx:1320
@@ -6234,7 +6243,7 @@ msgstr "Um ou mais modelos possuem furos que não foram aplicados. Os furos deve
 msgid "One visible model outside the build volume will be excluded from this slice."
 msgstr "Um modelo visível fora do volume de impressão será excluído deste fatiamento."
 
-#: src/components/layout/TopBar.tsx:932
+#: src/components/layout/TopBar.tsx:931
 #: src/components/organisms/modals/PrintingModals.tsx:765
 #: src/components/organisms/modals/PrintingModals.tsx:1320
 #: src/components/settings/FleetManagement.tsx:179
@@ -6280,7 +6289,7 @@ msgid "Open Directory"
 msgstr "Abrir diretório"
 
 #. "DragonFruit" is the product name and should stay untranslated/unchanged.
-#: src/components/layout/TopBar.tsx:731
+#: src/components/layout/TopBar.tsx:730
 msgid "Open DragonFruit menu"
 msgstr "Abrir menu do DragonFruit"
 
@@ -6321,8 +6330,8 @@ msgstr "Abrir configurações de rede"
 msgid "Open printer library and add one now."
 msgstr "Abra a biblioteca de impressoras e adicione uma agora."
 
+#: src/components/layout/TopBar.tsx:816
 #: src/components/layout/TopBar.tsx:817
-#: src/components/layout/TopBar.tsx:818
 msgid "Open printer monitor"
 msgstr "Abrir monitor da impressora"
 
@@ -6335,7 +6344,7 @@ msgstr "Abrir perfis de impressora"
 msgid "Open saved file location"
 msgstr "Abrir local do arquivo salvo"
 
-#: src/components/layout/TopBar.tsx:646
+#: src/components/layout/TopBar.tsx:645
 msgid "Open scene…"
 msgstr "Abrir cena…"
 
@@ -6364,7 +6373,7 @@ msgstr "Operação"
 msgid "Optional details if you want them."
 msgstr "Detalhes opcionais, caso queira."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:53
+#: src/features/miniature-base/MiniatureBasePanel.tsx:62
 msgctxt "D&D species"
 msgid "Orc"
 msgstr ""
@@ -6378,7 +6387,7 @@ msgstr "Corte orgânico"
 msgid "Orient flat against plate"
 msgstr "Orientar rente à mesa"
 
-#: src/components/controls/AutoRotationPanel.tsx:68
+#: src/components/controls/AutoRotationPanel.tsx:69
 msgid "Orient Model"
 msgstr "Orientar modelo"
 
@@ -6420,14 +6429,14 @@ msgstr "Fora da mesa"
 msgid "Overhangs"
 msgstr "Saliências"
 
+#: src/components/layout/TopBar.tsx:1065
 #: src/components/layout/TopBar.tsx:1066
-#: src/components/layout/TopBar.tsx:1067
 msgid "Overhangs view: Off"
 msgstr "Visualização de saliências: Desativada"
 
 #. Tooltip for a toggle button showing its current state, format "Feature name: state". The Overhangs view colours surfaces by how steeply they overhang, which is where supports are needed.
+#: src/components/layout/TopBar.tsx:1065
 #: src/components/layout/TopBar.tsx:1066
-#: src/components/layout/TopBar.tsx:1067
 msgid "Overhangs view: On"
 msgstr "Visualização de saliências: Ativada"
 
@@ -6469,11 +6478,11 @@ msgstr "Sobrescrever predefinição"
 msgid "Overwrite the preset <0>{0}</0> with the current scene settings?"
 msgstr "Sobrescrever a predefinição <0>{0}</0> com as configurações atuais da cena?"
 
-#: src/components/controls/AutoRotationPanel.tsx:77
+#: src/components/controls/AutoRotationPanel.tsx:83
 msgid "Paint areas to keep support-free. Orientation avoids them."
 msgstr "Pinte áreas para mantê-las livres de suportes. A orientação as evitará."
 
-#: src/components/controls/AutoRotationPanel.tsx:78
+#: src/components/controls/AutoRotationPanel.tsx:84
 msgid "Paint nogo areas for supports. Blocked contact is refused when generating supports and avoided when orienting."
 msgstr "Pinte áreas proibidas para suportes. O contato bloqueado é rejeitado ao gerar suportes e evitado ao orientar."
 
@@ -6763,7 +6772,7 @@ msgstr "Pós-processamento"
 msgid "Pre-Slice Targeting"
 msgstr "Destino pré-fatiamento"
 
-#: src/components/layout/TopBar.tsx:590
+#: src/components/layout/TopBar.tsx:589
 msgid "Prepare"
 msgstr "Preparar"
 
@@ -6823,7 +6832,7 @@ msgid "Presets"
 msgstr "Predefinições"
 
 #. Sits under the Blocker Painting Mode heading. {clearLabel} and {doneLabel} are the Clear and Done button labels; keep them as placeholders so the two always match the buttons.
-#: src/components/controls/AutoRotationPanel.tsx:222
+#: src/components/controls/AutoRotationPanel.tsx:246
 msgid "Press <0>{clearLabel}</0> to reset all, or <1>{doneLabel}</1> to apply."
 msgstr "Pressione <0>{clearLabel}</0> para redefinir tudo ou <1>{doneLabel}</1> para aplicar."
 
@@ -6893,7 +6902,7 @@ msgstr "Impressora"
 
 #. Fallback shown only when a network printer has no display name, host name, or IP address yet. {0} is an internal device identifier, not a human-friendly value.
 #. placeholder {0}: device.id
-#: src/components/layout/TopBar.tsx:884
+#: src/components/layout/TopBar.tsx:883
 msgid "Printer {0}"
 msgstr "Impressora {0}"
 
@@ -6969,7 +6978,7 @@ msgstr "Suavização adaptada à impressora."
 msgid "Printer:"
 msgstr "Impressora:"
 
-#: src/components/layout/TopBar.tsx:614
+#: src/components/layout/TopBar.tsx:613
 #: src/components/organisms/modals/PrintingModals.tsx:1541
 msgid "Printing"
 msgstr "Imprimir"
@@ -7107,7 +7116,7 @@ msgid "Re-Slice Now"
 msgstr "Fatiar novamente agora"
 
 #. "Slice"/"re-slice" is the 3D-printing step that converts a model into printer instructions (G-code). This dialog warns that switching printer profile invalidates the already-sliced file.
-#: src/components/layout/TopBar.tsx:1155
+#: src/components/layout/TopBar.tsx:1154
 msgid "Re-slice required after profile change"
 msgstr "É necessário fatiar novamente após alterar o perfil"
 
@@ -7392,7 +7401,7 @@ msgstr "Remover grupos suportados"
 msgid "Remove the loop you're editing."
 msgstr "Remova o loop que você está editando."
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:33
+#: src/features/miniature-base/MiniatureBasePanel.tsx:34
 msgid "Remove this model's supports first: add the base, then support it."
 msgstr ""
 
@@ -7653,6 +7662,10 @@ msgstr "Redefinir layout"
 msgid "Reset Rotation"
 msgstr "Redefinir rotação"
 
+#: src/features/miniature-base/MiniatureBasePanel.tsx:37
+msgid "Reset Rotation first: add the base while the figure stands upright, then orient it."
+msgstr ""
+
 #: src/components/settings/GeneralSettingsTab.tsx:343
 msgid "Reset saved window layout"
 msgstr "Redefinir layout de janela salvo"
@@ -7713,7 +7726,7 @@ msgstr "Resolvendo..."
 msgid "Restart DragonFruit, then click <0>I configured it</0>."
 msgstr "Reinicie o DragonFruit e clique em <0>Eu configurei</0>."
 
-#: src/components/layout/TopBar.tsx:1120
+#: src/components/layout/TopBar.tsx:1119
 #: src/components/scene/SceneAutosaveRecoveryModal.tsx:174
 #: src/supports/Settings/components/PresetSelector.tsx:937
 msgid "Restore"
@@ -7754,7 +7767,7 @@ msgstr "Restaurar snapshot"
 msgid "Restore to App"
 msgstr "Restaurar no aplicativo"
 
-#: src/components/layout/TopBar.tsx:1121
+#: src/components/layout/TopBar.tsx:1120
 msgid "Restore window"
 msgstr "Restaurar janela"
 
@@ -7885,7 +7898,7 @@ msgstr "Executar escaneamento nativo de ilhas em Rust (mais rápido)"
 msgid "Run Scanline"
 msgstr "Executar scanline"
 
-#: src/components/layout/TopBar.tsx:1008
+#: src/components/layout/TopBar.tsx:1007
 msgid "Run slicing in Export to unlock Printing preview"
 msgstr "Execute o fatiamento em Exportar para desbloquear a pré-visualização de Impressão"
 
@@ -7960,11 +7973,11 @@ msgstr "Salvar nome"
 msgid "Save Over \"{presetName}\"?"
 msgstr "Substituir \"{presetName}\"?"
 
-#: src/components/layout/TopBar.tsx:633
+#: src/components/layout/TopBar.tsx:632
 msgid "Save scene"
 msgstr "Salvar cena"
 
-#: src/components/layout/TopBar.tsx:640
+#: src/components/layout/TopBar.tsx:639
 msgid "Save scene as…"
 msgstr "Salvar cena como…"
 
@@ -8025,7 +8038,7 @@ msgstr "Escalar {modelName}"
 msgid "Scale markers with area"
 msgstr "Dimensionar marcadores com base na área"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:76
+#: src/features/miniature-base/MiniatureBasePanel.tsx:85
 msgid "Scale to {target}"
 msgstr ""
 
@@ -8346,7 +8359,7 @@ msgstr "Alfa do ponto selecionado"
 msgid "Selected point position"
 msgstr "Posição do ponto selecionado"
 
-#: src/components/layout/TopBar.tsx:779
+#: src/components/layout/TopBar.tsx:778
 #: src/components/organisms/modals/PrintingModals.tsx:524
 #: src/components/organisms/modals/PrintingModals.tsx:784
 #: src/components/organisms/modals/PrintingModals.tsx:1198
@@ -8354,8 +8367,8 @@ msgstr "Posição do ponto selecionado"
 msgid "Selected printer"
 msgstr "Impressora selecionada"
 
+#: src/components/layout/TopBar.tsx:816
 #: src/components/layout/TopBar.tsx:817
-#: src/components/layout/TopBar.tsx:818
 msgid "Selected printer is offline"
 msgstr "A impressora selecionada está offline"
 
@@ -8488,8 +8501,8 @@ msgstr "Configurar OAuth"
 msgid "Set up private backups"
 msgstr "Configurar backups privados"
 
+#: src/components/layout/TopBar.tsx:1079
 #: src/components/layout/TopBar.tsx:1080
-#: src/components/layout/TopBar.tsx:1081
 msgid "Settings"
 msgstr "Configurações"
 
@@ -8545,7 +8558,7 @@ msgstr "Espessura da casca em milímetros"
 msgid "Shells:"
 msgstr "Cascas:"
 
-#: src/components/controls/AutoRotationPanel.tsx:70
+#: src/components/controls/AutoRotationPanel.tsx:71
 msgid "Shortest Print Time"
 msgstr "Menor tempo de impressão"
 
@@ -8583,7 +8596,7 @@ msgid "Show Island IDs (debug)"
 msgstr "Mostrar IDs das ilhas (depuração)"
 
 #. Opens the printer manager screen (printer profile settings), reached from this quick-switch popover. "Manager" refers to that screen.
-#: src/components/layout/TopBar.tsx:954
+#: src/components/layout/TopBar.tsx:953
 msgid "Show manager"
 msgstr "Mostrar gerenciador"
 
@@ -8772,7 +8785,7 @@ msgstr "Fatiamento concluído"
 msgid "Slicing Finished"
 msgstr "Fatiamento finalizado"
 
-#: src/components/layout/TopBar.tsx:1005
+#: src/components/layout/TopBar.tsx:1004
 msgid "Slicing in progress. Topbar actions are temporarily disabled."
 msgstr "Fatiamento em andamento. As ações da barra superior estão temporariamente desativadas."
 
@@ -8804,7 +8817,7 @@ msgstr "Relaxamento de inclinação"
 msgid "Slot {slot}"
 msgstr "Slot {slot}"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:43
+#: src/features/miniature-base/MiniatureBasePanel.tsx:52
 msgctxt "D&D creature size"
 msgid "Small"
 msgstr ""
@@ -8890,7 +8903,7 @@ msgstr "Alguns modelos têm esvaziamento não aplicado"
 msgid "Sparse supports — the detail sizing band"
 msgstr "Suportes esparsos — a faixa de dimensionamento de detalhes"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:42
+#: src/features/miniature-base/MiniatureBasePanel.tsx:51
 msgid "Species: not set (no height check)"
 msgstr ""
 
@@ -9110,7 +9123,7 @@ msgstr "Escala de sucção"
 msgid "Suggested starting values:"
 msgstr "Valores iniciais sugeridos:"
 
-#: src/components/layout/TopBar.tsx:598
+#: src/components/layout/TopBar.tsx:597
 msgid "Support"
 msgstr "Suporte"
 
@@ -9382,6 +9395,10 @@ msgstr "O orifício esculpido na outra metade."
 #: src/components/controls/autoSupport/AutoSupportRunDiagnostics.tsx:48
 msgid "The inputs and factors the last run sized the supports with"
 msgstr "Os dados de entrada e fatores com os quais a última execução dimensionou os suportes"
+
+#: src/features/miniature-base/MiniatureBasePanel.tsx:36
+msgid "The model is tilted, so its base can't be checked."
+msgstr ""
 
 #: src/app/page.tsx:11730
 msgid "The models on this plate are deleted with it."
@@ -9673,7 +9690,7 @@ msgstr "Isso redefinirá <0>Detalhe</0>, <1>Estrutura</1> e <2>Âncora</2> para 
 msgid "Tidying up"
 msgstr "Finalizando ajustes"
 
-#: src/features/miniature-base/MiniatureBasePanel.tsx:54
+#: src/features/miniature-base/MiniatureBasePanel.tsx:63
 msgctxt "D&D species"
 msgid "Tiefling"
 msgstr ""
@@ -10190,7 +10207,7 @@ msgstr "Ver nas configurações"
 msgid "View island hierarchy tree"
 msgstr "Exibir árvore hierárquica de ilhas"
 
-#: src/components/layout/TopBar.tsx:1058
+#: src/components/layout/TopBar.tsx:1057
 msgid "View mode"
 msgstr "Modo de visualização"
 
@@ -10421,7 +10438,7 @@ msgstr "Janela"
 msgid "Window context menu"
 msgstr "Menu de contexto da janela"
 
-#: src/components/layout/TopBar.tsx:1088
+#: src/components/layout/TopBar.tsx:1087
 msgid "Window controls"
 msgstr "Controles da janela"
 
@@ -10493,7 +10510,7 @@ msgstr "sim"
 msgid "Yes, restore"
 msgstr "Sim, restaurar"
 
-#: src/components/layout/TopBar.tsx:1187
+#: src/components/layout/TopBar.tsx:1186
 msgid "You can continue to adjust profiles, but you’ll be prompted to re-slice before printing with the updated settings."
 msgstr "Você pode continuar ajustando os perfis, mas será solicitado a refatiar antes de imprimir com as configurações atualizadas."
 
