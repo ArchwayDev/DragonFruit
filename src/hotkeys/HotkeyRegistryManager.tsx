@@ -76,6 +76,9 @@ if (typeof EventTarget !== 'undefined') {
                     normalized.includes('.spec.ts') ||
                     normalized.includes('.spec.tsx') ||
                     normalized.includes('node_modules') ||
+                    // Turbopack names chunks after the package path without "node_modules":
+                    // React's own root listener (Next hydrates the whole document) comes from here.
+                    normalized.includes('next_dist_compiled_react-dom') ||
                     normalized.includes('node:internal') ||
                     normalized.includes('async_hooks') ||
                     normalized.includes('chrome-extension://') ||

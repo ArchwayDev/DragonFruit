@@ -551,10 +551,9 @@ export function TopBar({
   }, [activePrinterProfile?.id, closePrinterQuickMenu]);
 
   const stepsContainerRef = React.useRef<HTMLDivElement>(null);
-  const [hideBadges, setHideBadges] = React.useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.innerWidth < 800;
-  });
+  // Starts false on the server and the client alike so hydration matches; the
+  // ResizeObserver below sets it from the bar's real width on mount.
+  const [hideBadges, setHideBadges] = React.useState(false);
   // The view mode trigger shows the selected shader's name when the bar has room
   // and falls back to its icon when it does not. Its own width feeds the
   // measurement it is based on, so the thresholds are asymmetric: appearing
