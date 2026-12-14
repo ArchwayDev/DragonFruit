@@ -1,0 +1,42 @@
+[
+  {
+    "templateId": "archway-elegoo-ww-abs-like-ceramic-grey-mars-5-ultra",
+    "profileVersion": 1,
+    "name": "Water Washable ABS-Like Ceramic Grey",
+    "brand": "ELEGOO",
+    "resinFamily": "abs-like",
+    "validForPresets": [
+      "elegoo-mars-5-ultra-ctb"
+    ],
+    "currencyCode": "USD",
+    "bottlePrice": 20.99,
+    "bottleCapacityMl": 1000,
+    "scaleCompensationPct": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "layerHeightMm": 0.05,
+    "normalExposureSec": 3,
+    "bottomExposureSec": 28,
+    "bottomLayerCount": 5,
+    "liftDistanceMm": 6,
+    "liftSpeedMmMin": 60,
+    "retractSpeedMmMin": 150,
+    "minimumAaAlphaPercent": 35,
+    "localSettingsByOutput": {
+      ".ctb": {
+        "layerHeightMm": 0.05,
+        "normalExposureSec": 3,
+        "bottomExposureSec": 28,
+        "bottomLayerCount": 5,
+        "transitionLayerCount": 5,
+        "waitTimeBeforeCureSec": 0,
+        "waitTimeAfterCureSec": 0,
+        "waitTimeAfterLiftSec": 0,
+        "projectorPwmPercent": 100,
+        "minimumAaAlphaPercent": 35
+      }
+    }
+  }
+]

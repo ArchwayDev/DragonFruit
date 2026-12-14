@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "archway-resin-profiles",
+  "name": "Archway Resin Profiles",
+  "version": "0.1.0",
+  "description": "Personal resin profiles for the ELEGOO Mars 5 Ultra.",
+  "author": "ArchwayDev",
+  "homepage": "https://github.com/ArchwayDev/DragonFruit",
+  "materialPresetPaths": [
+    "materials/elegoo/mars-5-ultra.json"
+  ]
+}
